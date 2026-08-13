@@ -1,0 +1,19 @@
+Job Title: Python Developer / AI-NLP Engineer
+
+Required Skills:
+Python, SQL, Machine Learning, Flask, Git
+
+Preferred Skills:
+Pandas, NumPy, scikit-learn, AWS, Docker, Power BI
+
+Experience:
+0-2 years
+
+Education:
+MCA / B.Tech / M.Tech
+
+Responsibilities:
+- Build and maintain Python applications and REST APIs.
+- Develop NLP/ML solutions for business problems.
+- Work with SQL databases and Git-based workflows.
+- Collaborate with engineering and data teams.

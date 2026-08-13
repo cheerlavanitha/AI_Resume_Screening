@@ -1,0 +1,15 @@
+Pooja Singh
+pooja.singh@example.com
+Location: Bengaluru, India
+
+Education:
+MCA - Bangalore University - 2025
+
+Technical Skills:
+Python, SQL, Flask, Pandas, NumPy, Git, Power BI
+
+Experience:
+2 years experience as Data Analyst
+
+Projects:
+Built data dashboards and automated reporting workflows using Python and SQL.

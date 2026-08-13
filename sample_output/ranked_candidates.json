@@ -1,0 +1,5 @@
+[
+  {"rank": 1, "candidate": "Priya Sharma", "overall_score": 78.5, "recommendation": "Recommend"},
+  {"rank": 2, "candidate": "Ananya Rao", "overall_score": 65.4, "recommendation": "Consider"},
+  {"rank": 3, "candidate": "Ravi Kumar", "overall_score": 19.0, "recommendation": "Reject"}
+]

@@ -1,0 +1,15 @@
+Sneha Reddy
+sneha.reddy@example.com
+Location: Hyderabad, India
+
+Education:
+M.Tech - JNTU Hyderabad - 2024
+
+Technical Skills:
+Python, SQL, Machine Learning, Flask, scikit-learn, Docker, AWS
+
+Experience:
+2 years experience as Machine Learning Engineer
+
+Projects:
+Developed ML classification models and deployed Flask prediction APIs.

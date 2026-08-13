@@ -1,0 +1,15 @@
+Vikram Rao
+vikram.rao@example.com
+Location: Chennai, India
+
+Education:
+B.Tech - Anna University - 2023
+
+Technical Skills:
+JavaScript, React, Node.js, MongoDB, HTML, CSS
+
+Experience:
+2 years experience as Frontend Developer
+
+Projects:
+Developed responsive React applications and Node.js APIs.

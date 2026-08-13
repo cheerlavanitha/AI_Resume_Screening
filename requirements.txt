@@ -1,0 +1,17 @@
+# Core web framework
+Flask>=3.0,<4.0
+
+# AI / NLP
+scikit-learn>=1.3
+numpy>=1.24
+
+# Resume file parsing
+pypdf>=4.0
+python-docx>=1.0
+
+# Optional — improves semantic similarity beyond TF-IDF/cosine.
+# The application automatically falls back to TF-IDF + cosine
+# similarity if these are not installed, so they are NOT required.
+# nltk>=3.8
+# spacy>=3.7
+# sentence-transformers>=2.2

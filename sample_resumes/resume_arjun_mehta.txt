@@ -1,0 +1,15 @@
+Arjun Mehta
+arjun.mehta@example.com
+Location: Pune, India
+
+Education:
+B.Tech - Pune University - 2024
+
+Technical Skills:
+Java, SQL, Spring Boot, MySQL, Git, HTML, CSS
+
+Experience:
+1 year experience as Software Developer
+
+Projects:
+Developed a Java-based inventory management application.

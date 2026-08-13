@@ -1,0 +1,18 @@
+Meera Nair
+meera.nair@example.com
+Location: Kochi, India
+
+Education:
+MCA - University of Kerala - 2025
+
+Technical Skills:
+Python, SQL, Flask, Git, Pandas, NumPy, Machine Learning
+
+Experience:
+1 year experience as Junior Python Developer
+
+Projects:
+Built REST APIs with Flask and analyzed customer data using Pandas.
+
+Certifications:
+Python Programming Certificate

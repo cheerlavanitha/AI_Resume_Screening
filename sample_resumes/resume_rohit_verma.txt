@@ -1,0 +1,15 @@
+Rohit Verma
+rohit.verma@example.com
+Location: Delhi, India
+
+Education:
+BCA - Delhi University - 2024
+
+Technical Skills:
+Python, SQL, Django, Git, PostgreSQL
+
+Experience:
+1 year experience as Python Developer
+
+Projects:
+Created Django web applications and REST API integrations.

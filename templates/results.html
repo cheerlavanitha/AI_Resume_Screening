@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Candidate Ranking Results</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+<!--
+  This template is kept as a standalone, server-renderable results view
+  (candidate ranking table) for reference / future server-side rendering.
+  The live application renders results client-side inside index.html via
+  static/js/app.js, driven by the JSON returned from POST /analyze, so
+  that the ranking table, charts, and candidate modal all stay in sync
+  without a full page reload.
+-->
+<div class="container main-content">
+  <section class="card">
+    <div class="card-title">🏆 Candidate Ranking Results</div>
+    {% if candidates %}
+    <table class="ranking-table">
+      <thead>
+        <tr><th>Rank</th><th>Candidate</th><th>Overall Score</th><th>Recommendation</th></tr>
+      </thead>
+      <tbody>
+        {% for c in candidates %}
+        <tr>
+          <td>#{{ c.rank }}</td>
+          <td>{{ c.name }}</td>
+          <td>{{ c.scores.overall }}</td>
+          <td>{{ c.scores.recommendation }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No results available. Please run a screening from the main page.</p>
+    {% endif %}
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Resume Screening — Candidate Ranking Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<header class="app-header">
+  <div class="container">
+    <h1>🧠 AI Resume Screening</h1>
+    <p>AI-Powered Candidate Ranking &amp; Recruitment Analytics</p>
+    <span class="engine-pill">Similarity engine: {{ engine_status }}</span>
+  </div>
+</header>
+
+<div class="container main-content">
+
+  <div id="errorAlert" class="alert alert-error"></div>
+  <div id="warningAlert" class="alert alert-warning"></div>
+
+  <!-- Job Description -->
+  <section class="card">
+    <div class="card-title">📋 Job Description</div>
+    <div class="card-subtitle">Paste the complete job description. The system will extract required skills, preferred skills, experience, and education requirements automatically.</div>
+    <textarea id="jobDescription" placeholder="Paste the job description here...&#10;&#10;Example:&#10;Required Skills: Python, SQL, Machine Learning, Flask&#10;Preferred Skills: AWS, Docker, Power BI&#10;Experience: 0-2 years&#10;Education: MCA / B.Tech / M.Tech"></textarea>
+    <div class="char-count" id="charCount">0 characters</div>
+  </section>
+
+  <!-- Resume Upload -->
+  <section class="card">
+    <div class="card-title">📁 Upload Candidate Resumes</div>
+    <div class="card-subtitle">Supported: PDF • DOCX • DOC • TXT — select resumes in one or multiple batches (max {{ max_resumes }} total).</div>
+
+    <div class="dropzone" id="dropzone">
+      <div class="dropzone-icon">⬆️</div>
+      <h3>Drag &amp; drop resumes here, or click to browse</h3>
+      <p>PDF, DOCX, DOC, TXT — up to {{ max_resumes }} files</p>
+    </div>
+    <input type="file" id="fileInput" multiple accept=".pdf,.docx,.doc,.txt" style="display:none" />
+
+    <div class="counter-row">
+      <span class="counter-badge" id="counterBadge">Selected Resumes: 0 / {{ max_resumes }}</span>
+      <span class="max-warning" id="maxWarning">Maximum {{ max_resumes }} resumes reached</span>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+  </section>
+
+  <!-- Analyze -->
+  <section class="card">
+    <button class="btn btn-primary btn-block" id="analyzeBtn" disabled>Analyze Candidates</button>
+
+    <div class="progress-overlay" id="progressOverlay">
+      <p style="text-align:center;font-weight:700;color:var(--primary-dark);margin-top:18px;">Analyzing Candidates...</p>
+      <div class="progress-steps" id="progressSteps"></div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="resultsSection" style="display:none;">
+
+    <div class="top-actions no-print">
+      <button class="btn btn-secondary btn-sm" id="downloadJsonBtn">⬇ Download JSON</button>
+      <button class="btn btn-secondary btn-sm" id="downloadCsvBtn">⬇ Download CSV</button>
+      <button class="btn btn-secondary btn-sm" id="printBtn">🖨 Print Report</button>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <section class="card">
+      <div class="card-title">🏆 Candidate Ranking</div>
+      <div class="filter-row no-print">
+        <input type="text" id="searchInput" placeholder="Search candidate name..." />
+        <select id="sortSelect">
+          <option value="score_desc">Sort: Score (High → Low)</option>
+          <option value="score_asc">Sort: Score (Low → High)</option>
+          <option value="name">Sort: Name (A → Z)</option>
+        </select>
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="missingOnlyChk" /> Missing required skills only
+        </label>
+      </div>
+      <div class="filter-row no-print">
+        <span class="chip active" data-filter="all">All</span>
+        <span class="chip" data-filter="Strongly Recommend">Strongly Recommend</span>
+        <span class="chip" data-filter="Recommend">Recommend</span>
+        <span class="chip" data-filter="Consider">Consider</span>
+        <span class="chip" data-filter="Reject">Reject</span>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>Rank</th><th>Candidate</th><th>Overall Score</th><th>Skills</th>
+              <th>Experience</th><th>Education</th><th>Keywords</th><th>Recommendation</th>
+            </tr>
+          </thead>
+          <tbody id="rankingTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">📊 Analytics</div>
+      <div class="charts-grid">
+        <div class="chart-box"><h4>Candidate Score Comparison</h4><div id="scoreChart" class="analytics-chart"></div></div>
+        <div class="chart-box"><h4>Skill Match Comparison</h4><div id="skillChart" class="analytics-chart"></div></div>
+        <div class="chart-box"><h4>Recommendation Distribution</h4><div id="recChart" class="analytics-chart"></div></div>
+        <div class="chart-box"><h4>Top Required Skills Coverage</h4><div id="reqSkillChart" class="analytics-chart"></div></div>
+        <div class="chart-box"><h4>Most Common Missing Skills</h4><div id="missingChart" class="analytics-chart"></div></div>
+      </div>
+    </section>
+
+  </section>
+
+</div>
+
+<footer class="app-footer">AI-Powered Resume Screening and Candidate Ranking System — MCA Final Year Project</footer>
+
+<!-- Candidate Detail Modal -->
+<div class="modal-backdrop" id="candidateModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <h2 id="modalCandidateName"></h2>
+        <div id="modalCandidateSub" style="font-size:13px;color:var(--text-muted);"></div>
+      </div>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>window.APP_CONFIG = { maxResumes: {{ max_resumes }} };</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

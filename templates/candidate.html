@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Candidate Profile</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+<!--
+  Standalone candidate-profile template, kept for reference / future
+  server-side rendering. The live application shows this same
+  information in the candidate detail modal (see static/js/app.js
+  openCandidate()) so recruiters don't lose table context when
+  reviewing a candidate.
+-->
+<div class="container main-content">
+  {% if candidate %}
+  <section class="card">
+    <div class="card-title">{{ candidate.name }}</div>
+    <p>Email: {{ candidate.email }}</p>
+    <p>Phone: {{ candidate.phone }}</p>
+    <p>Overall Score: {{ candidate.scores.overall }}</p>
+    <p>Recommendation: {{ candidate.scores.recommendation }}</p>
+  </section>
+  {% else %}
+  <p>Candidate not found.</p>
+  {% endif %}
+</div>
+</body>
+</html>
